@@ -1,0 +1,8 @@
+[gd_resource type="Environment" format=2]
+
+[resource]
+background_mode = 1
+ambient_light_color = Color( 0.0666667, 0.0666667, 0.0745098, 1 )
+ambient_light_energy = 1.85
+ambient_light_sky_contribution = 0.0
+glow_enabled = true

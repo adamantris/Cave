@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "dQ07sSA9BS+0nNhDfU2bRDhJ07BPfXkN3mog8XC/00gU0OWNeOLcI03fy9Xc/Xj8+71yetnSX+Bhddqvf6nAzA==",
+  "success": true,
+  "projectFilePath": "/home/alexander/adamantris.Cave/scriptmod/adamantris.Cave.csproj",
+  "expectedPackageFiles": [
+    "/home/alexander/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.22/microsoft.aspnetcore.app.ref.8.0.22.nupkg.sha512"
+  ],
+  "logs": []
+}

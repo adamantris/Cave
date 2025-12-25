@@ -1,0 +1,35 @@
+[gd_resource type="Shader" format=2]
+
+[resource]
+code = "shader_type spatial;
+render_mode world_vertex_coords, shadows_disabled, ambient_light_disabled;
+
+const float TAU = 6.283185307179586;
+
+uniform float height_mult;
+uniform float time_mult_x;
+uniform float time_mult_y;
+uniform sampler2D noise;
+uniform float noise_strength;
+uniform float noise_speed;
+
+uniform vec4 base_color : hint_color;
+uniform vec4 base_emission : hint_color;
+uniform float emission_addition_mult;
+
+varying float height_addition;
+
+void vertex() {
+	float base_movement = sin(NORMAL.x * (TIME * time_mult_x)) * height_mult + cos(NORMAL.y * (TIME * time_mult_y)) * height_mult;
+	float noise_addition = texture(noise, vec2(VERTEX.x * TIME * noise_speed, VERTEX.z * TIME * noise_speed)).r * noise_strength;
+	
+	VERTEX.y += base_movement + noise_addition;
+	height_addition = noise_addition;
+}
+
+void fragment() {
+	
+	ALBEDO = base_color.rgb;
+	EMISSION = base_emission.rgb + (vec3(height_addition, height_addition, height_addition) * emission_addition_mult);
+	
+}"
