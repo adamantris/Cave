@@ -6,16 +6,44 @@ extends Node
 # var b = "text"
 onready var cave_scene = preload("res://mods/adamantris.Cave/cave.tscn")
 onready var env = preload("res://mods/adamantris.Cave/new_environment.tres")
+onready var new_yap_bus = 11
 
 var world_light
 var cave_spawn_coord
 
+var incave = false
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	PlayerData.VALID_JOURNAL_KEYS.append("cave")
+	print("this is journal keys: " + str(PlayerData.VALID_JOURNAL_KEYS))
 	Globals._add_resource("res://mods/adamantris.Cave/Cave_Fish/cat.tres", "cat.tres")
 	Globals._generate_loot_tables("fish", "cave")
 	get_tree().connect("node_added", self, "on_node_add")# Replace with function body.
+	
+	
+	print("our bus count before stupid: " + str(AudioServer.bus_count))
+	AudioServer.add_bus(new_yap_bus + 1) #why isnt this 0 indexed
+	AudioServer.set_bus_name(new_yap_bus, "Yapping")
+	AudioServer.set_bus_send(new_yap_bus, "Master")
+	
+	
+	
+	
+	var reverb_effect = AudioEffectReverb.new()
+	reverb_effect.room_size = 0.37 #all the values for the effect is vibes based
+	reverb_effect.damping = 0.19
+	reverb_effect.predelay_feedback = 0.1
+	
+	var master_bus = AudioServer.get_bus_index("Master")
+	var music_bus = AudioServer.get_bus_index("Music")
+	
+	
+	AudioServer.set_bus_bypass_effects(music_bus, true)
+	AudioServer.add_bus_effect(new_yap_bus, reverb_effect, 0)
+	
+	
+	print("post audio stupidity: number of audio busses: " + str(AudioServer.bus_count) + " , do we have our yapping bus: " + str(AudioServer.get_bus_index("Yapping")) + " , do it be effecting: " + str(AudioServer.get_bus_effect_count(new_yap_bus)))
 	
 func on_node_add(node):
 	
@@ -45,6 +73,7 @@ func on_node_add(node):
 func on_main_enter(body):
 	print("waaaaaaa a body entered me")
 	if body.name == "player":
+		incave = true
 		var camera = body.get_node("Camera")
 		var shadow = body.get_node("shadow")
 		camera.set_environment(env)
@@ -53,6 +82,7 @@ func on_main_enter(body):
 
 func on_main_left(body):
 	if body.name == "player":
+		incave = false
 		var camera = body.get_node("Camera")
 		var shadow = body.get_node("shadow")
 		camera.environment = null

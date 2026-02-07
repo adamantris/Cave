@@ -2,12 +2,12 @@
 
 importer="scene"
 type="PackedScene"
-path="res://.import/cave exit but grey.glb-99d69f3e3e9e52aac874980fdbe06823.scn"
+path="res://.import/cave exit.gltf-6b3a6b3a99165d38da85d53ae025a051.scn"
 
 [deps]
 
-source_file="res://mods/adamantris.Cave/cave exit but grey.glb"
-dest_files=[ "res://.import/cave exit but grey.glb-99d69f3e3e9e52aac874980fdbe06823.scn" ]
+source_file="res://mods/adamantris.Cave/CaveMesh/cave exit.gltf"
+dest_files=[ "res://.import/cave exit.gltf-6b3a6b3a99165d38da85d53ae025a051.scn" ]
 
 [params]
 

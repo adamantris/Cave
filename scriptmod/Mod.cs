@@ -49,6 +49,62 @@ public class Mod : IMod
 
 				.Build()
 		);
+		mi.RegisterScriptMod(
+			new TransformationRuleScriptModBuilder()
+			.ForMod(mi)
+			// ? Named solely for debugging/logging purposes
+			.Named("Cave Sound Patches")
+			// ! Note the file extension will end in gdc NOT gd
+			.Patching("res://Scenes/Entities/Player/sound_manager.gdc")
+			.AddRule(
+				new TransformationRuleBuilder()
+				// ! These names MUST be unique or your mod will throw an System.InvalidOperationException when loading !
+				.Named("_play_sound Patch")
+				.Do(Operation.Append)
+				.Matching(
+					TransformationPatternFactory.CreateGdSnippetPattern(
+						"""
+						if node.pitch_scale != pitch: node.pitch_scale = pitch
+						"""
+					)
+				)
+				.With(
+					"""
+
+					if get_node("/root/adamantrisCave").incave == true and not node.name in ["strum", "menu_a", "menu_b", "notification", "store_enter"]:
+						node.bus = "Yapping"
+
+					""",
+
+					  indent: 1
+				)
+			)
+			.AddRule(
+				new TransformationRuleBuilder()
+				// ! These names MUST be unique or your mod will throw an System.InvalidOperationException when loading !
+				.Named("_construct_voice Patch")
+				.Do(Operation.Append)
+				.Matching(
+					TransformationPatternFactory.CreateGdSnippetPattern(
+						"""
+						new.stream = Globals.voice_bank[voice][letter.to_upper()]
+						new.pitch_scale = pitch
+						"""
+					)
+				)
+				.With(
+					"""
+
+					if get_node("/root/adamantrisCave").incave == true:
+						new.bus = "Yapping"
+
+					""",
+					indent: 1
+				)
+			)
+
+			.Build()
+		);
 
 	}
 

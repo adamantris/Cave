@@ -1,8 +1,8 @@
 id = "adamantris.Cave"
 name = "Cave"
-description = "Adds a cave"
-version = "0.0.4"
-homepage = "https://github.com/adamantris/SulphurousIsland"
+description = "Adds a cave to the map."
+version = "0.0.11"
+homepage = "https://github.com/adamantris/Cave"
 author = "adamantris"
 
 icon = "icon_big.png"

@@ -2,12 +2,12 @@
 
 importer="scene"
 type="PackedScene"
-path="res://.import/cave exit 2.glb-dfecb2c212b2671794a10eadcc49ea2b.scn"
+path="res://.import/cave exit 2 electric boogaloo.gltf-092851203fd257b60c64c8be5416d4ca.scn"
 
 [deps]
 
-source_file="res://mods/adamantris.Cave/cave exit 2.glb"
-dest_files=[ "res://.import/cave exit 2.glb-dfecb2c212b2671794a10eadcc49ea2b.scn" ]
+source_file="res://mods/adamantris.Cave/cave exit 2 electric boogaloo.gltf"
+dest_files=[ "res://.import/cave exit 2 electric boogaloo.gltf-092851203fd257b60c64c8be5416d4ca.scn" ]
 
 [params]
 
