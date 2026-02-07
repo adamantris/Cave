@@ -12,7 +12,7 @@ readme = "README.md"
  # optional
 extra_files = [
 
-#  "LICENSE"
+  "LICENSE"
 ]
 
 # both are optional here, pick what you want
