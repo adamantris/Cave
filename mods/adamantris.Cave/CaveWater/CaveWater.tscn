@@ -1,12 +1,7 @@
-[gd_scene load_steps=11 format=2]
+[gd_scene load_steps=10 format=2]
 
 [ext_resource path="res://Scenes/Entities/Player/fish_zone.gd" type="Script" id=1]
-[ext_resource path="res://mods/adamantris.Cave/CaveWater/CaveWaterNew.tres" type="Shader" id=2]
-
-[sub_resource type="NoiseTexture" id=13]
-width = 128
-height = 128
-seamless = true
+[ext_resource path="res://mods/adamantris.Cave/CaveWater/water_visualshader.tres" type="Shader" id=2]
 
 [sub_resource type="OpenSimplexNoise" id=14]
 
@@ -16,13 +11,14 @@ noise = SubResource( 14 )
 
 [sub_resource type="ShaderMaterial" id=16]
 shader = ExtResource( 2 )
-shader_param/color = Color( 0.145098, 0.317647, 0.682353, 1 )
-shader_param/time_mult = 0.005
-shader_param/height_mult = 0.15
-shader_param/emission_mult = 0.45
-shader_param/emission_noise_mult = 5.185
+shader_param/vertex_step_edge0 = 0.413
+shader_param/vertex_step_edge1 = 0.685
+shader_param/vertex_time_mult = 0.014
+shader_param/wave_height_mult = 0.146
+shader_param/water_albedo = Color( 0, 0, 0, 1 )
+shader_param/texture_speed = 0.018
+shader_param/water_emission = Color( 0.034217, 0.201747, 0.398304, 1 )
 shader_param/noise = SubResource( 15 )
-shader_param/emission_noise = SubResource( 13 )
 
 [sub_resource type="PlaneMesh" id=10]
 material = SubResource( 16 )

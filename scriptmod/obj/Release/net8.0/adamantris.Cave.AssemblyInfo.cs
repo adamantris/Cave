@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Toes")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("0.0.1.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("0.0.1+6c178e1bc5f4901775ee0b9cc4f166dfeefc2afe")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("0.0.1+292505d19b80b686c9a11526e6abc2dacc9a38e3")]
 [assembly: System.Reflection.AssemblyProductAttribute("adamantris.Cave")]
 [assembly: System.Reflection.AssemblyTitleAttribute("adamantris.Cave")]
 [assembly: System.Reflection.AssemblyVersionAttribute("0.0.1.0")]

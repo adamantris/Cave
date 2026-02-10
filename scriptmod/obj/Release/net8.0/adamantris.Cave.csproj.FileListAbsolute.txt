@@ -11,3 +11,4 @@
 /home/alexander/adamantris.Cave/scriptmod/obj/Release/net8.0/refint/adamantris.Cave.dll
 /home/alexander/adamantris.Cave/scriptmod/obj/Release/net8.0/adamantris.Cave.pdb
 /home/alexander/adamantris.Cave/scriptmod/obj/Release/net8.0/ref/adamantris.Cave.dll
+/home/alexander/adamantris.Cave/scriptmod/obj/Release/net8.0/adamantris.Cave.sourcelink.json

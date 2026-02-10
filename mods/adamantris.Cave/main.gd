@@ -46,11 +46,7 @@ func _ready():
 	print("post audio stupidity: number of audio busses: " + str(AudioServer.bus_count) + " , do we have our yapping bus: " + str(AudioServer.get_bus_index("Yapping")) + " , do it be effecting: " + str(AudioServer.get_bus_effect_count(new_yap_bus)))
 	
 func on_node_add(node):
-	
-
-	
 	if node.name == "main_zone":
-		print("AAAAAAAAAAAAAAAAAa man zone AAAAAAAAAAAAAAAAAAaaaa")
 		var cave = cave_scene.instance()
 		cave.translation = Vector3(122.815, -41.617, -36.402)
 		var cave_detect = cave.get_node("CaveInterior/detection")

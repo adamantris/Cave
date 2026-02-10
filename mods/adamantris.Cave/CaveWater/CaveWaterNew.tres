@@ -15,7 +15,7 @@ uniform float emission_mult : hint_range(0, 10, 0.05);
 
 uniform float emission_noise_mult : hint_range(0, 10, 0.005);
 
-varying float vertex_height;
+//varying float vertex_height;
 
 
 void vertex() {
@@ -27,15 +27,19 @@ void vertex() {
 	
 	VERTEX.y += (noise_value);
 	
-	vertex_height = noise_value;
-	
-	VERTEX = VERTEX;
+	//vertex_height = noise_value;
 	
 }
 
 void fragment() {
 	
-	vec3 emission_add = vec3(vertex_height, vertex_height, vertex_height) * emission_mult;
+	vec3 frag_world_vertex = (CAMERA_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	
+	float frag_spot_x = TIME * time_mult;
+	float frag_spot_y = TIME * time_mult * 0.8;
+	float fragnoise_value = texture(noise, vec2(frag_world_vertex.x * frag_spot_x, frag_world_vertex.z * frag_spot_y)).r * height_mult;
+	
+	vec3 emission_add = vec3(fragnoise_value) * emission_mult;
 	
 	ALBEDO = color.rgb + texture(noise, vec2(UV.x, UV.y)).rgb;
 	EMISSION = (color.rgb * emission_add) + texture(emission_noise, vec2(VERTEX.x + TIME, sin(VERTEX.z + TIME) + 1.0 / 2.0)).rgb * emission_noise_mult;

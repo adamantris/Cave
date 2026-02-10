@@ -1,7 +1,7 @@
 id = "adamantris.Cave"
 name = "Cave"
 description = "Adds a cave to the map."
-version = "0.0.11"
+version = "0.0.13"
 homepage = "https://github.com/adamantris/Cave"
 author = "adamantris"
 
