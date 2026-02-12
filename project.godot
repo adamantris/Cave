@@ -8,16 +8,6 @@
 
 config_version=4
 
-_global_script_classes=[ {
-"base": "ItemResource",
-"class": "Mod_ItemResource",
-"language": "GDScript",
-"path": "res://mods/adamantris.Cave/Cave_Fish/mod_itemresource.gd"
-} ]
-_global_script_class_icons={
-"Mod_ItemResource": ""
-}
-
 [application]
 
 config/name="adamantris.Cave"

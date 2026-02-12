@@ -21,7 +21,41 @@ func _ready():
 	new_yap_bus = AudioServer.bus_count
 	PlayerData.VALID_JOURNAL_KEYS.append("cave")
 	print("this is journal keys: " + str(PlayerData.VALID_JOURNAL_KEYS))
-	Globals._add_resource("res://mods/adamantris.Cave/Cave_Fish/cat.tres", "cat.tres")
+	
+	var fish_dir = Directory.new()
+	var base_dir = "res://mods/adamantris.Cave/Cave_Fish/"
+	var dir_changed = fish_dir.open(base_dir)
+	if dir_changed == OK:
+		var subdirs := []
+		fish_dir.list_dir_begin(true, true)
+		while true:
+			var dir_name = fish_dir.get_next()
+			if dir_name == "":
+				break
+			else:
+				subdirs.append(dir_name)
+				
+		for subdir in subdirs:
+			fish_dir.change_dir(base_dir + subdir)
+			fish_dir.list_dir_begin(true, true)
+			while true:
+				var file_name = fish_dir.get_next()
+				if file_name == "":
+					break
+				
+				elif file_name.ends_with(".tres"):
+					print("found our tres " + file_name)
+					Globals._add_resource(base_dir + subdir + "/" + file_name, file_name)
+					fish_dir.list_dir_end()
+					break
+					
+				else:
+					continue
+		
+		
+		
+	else:
+		breakpoint
 	Globals._generate_loot_tables("fish", "cave")
 	get_tree().connect("node_added", self, "on_node_add")# Replace with function body.
 	
