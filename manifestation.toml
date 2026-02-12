@@ -1,13 +1,13 @@
 id = "adamantris.Cave"
 name = "Cave"
 description = "Adds a cave to the map."
-version = "0.0.13"
+version = "0.0.15"
 homepage = "https://github.com/adamantris/Cave"
 author = "adamantris"
 
 icon = "icon_big.png"
 readme = "README.md"
-#changelog = "CHANGELOG.md" # optional
+changelog = "CHANGELOG.md" # optional
 
  # optional
 extra_files = [

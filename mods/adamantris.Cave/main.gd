@@ -4,9 +4,12 @@ extends Node
 # Declare member variables here. Examples:
 # var a = 2
 # var b = "text"
+
+const yap_echo_id := 0
+
 onready var cave_scene = preload("res://mods/adamantris.Cave/cave.tscn")
 onready var env = preload("res://mods/adamantris.Cave/new_environment.tres")
-onready var new_yap_bus = 11
+var new_yap_bus: int
 
 var world_light
 var cave_spawn_coord
@@ -15,6 +18,7 @@ var incave = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	new_yap_bus = AudioServer.bus_count
 	PlayerData.VALID_JOURNAL_KEYS.append("cave")
 	print("this is journal keys: " + str(PlayerData.VALID_JOURNAL_KEYS))
 	Globals._add_resource("res://mods/adamantris.Cave/Cave_Fish/cat.tres", "cat.tres")
@@ -23,7 +27,7 @@ func _ready():
 	
 	
 	print("our bus count before stupid: " + str(AudioServer.bus_count))
-	AudioServer.add_bus(new_yap_bus + 1) #why isnt this 0 indexed
+	AudioServer.add_bus() #why isnt this 0 indexed
 	AudioServer.set_bus_name(new_yap_bus, "Yapping")
 	AudioServer.set_bus_send(new_yap_bus, "Master")
 	
@@ -43,7 +47,7 @@ func _ready():
 	AudioServer.add_bus_effect(new_yap_bus, reverb_effect, 0)
 	
 	
-	print("post audio stupidity: number of audio busses: " + str(AudioServer.bus_count) + " , do we have our yapping bus: " + str(AudioServer.get_bus_index("Yapping")) + " , do it be effecting: " + str(AudioServer.get_bus_effect_count(new_yap_bus)))
+	print("post audio stupidity: number of audio busses: " + str(AudioServer.bus_count) + " , do we have our yapping bus: " + str(AudioServer.get_bus_index("Yapping")) + " , do it be effecting: " + str(AudioServer.get_bus_effect_count(new_yap_bus)) + " , our audiobus count pre change: " + str(new_yap_bus))
 	
 func on_node_add(node):
 	if node.name == "main_zone":
@@ -63,9 +67,6 @@ func on_node_add(node):
 		cave_spawn_coord = cave_spawn.global_transform.origin
 		world_light = node.get_node("../../WorldEnvironment/DirectionalLight") # main_zone -> zones -> main_map
 
-	if node.name == "invis_walls":
-		node.queue_free()
-
 func on_main_enter(body):
 	print("waaaaaaa a body entered me")
 	if body.name == "player":
@@ -75,6 +76,10 @@ func on_main_enter(body):
 		camera.set_environment(env)
 		world_light.visible = false
 		shadow.visible = false
+		
+		AudioServer.lock()
+		AudioServer.set_bus_effect_enabled(new_yap_bus, yap_echo_id, true)
+		AudioServer.unlock()
 
 func on_main_left(body):
 	if body.name == "player":
@@ -84,6 +89,10 @@ func on_main_left(body):
 		camera.environment = null
 		world_light.visible = true
 		shadow.visible = true
+		
+		AudioServer.lock()
+		AudioServer.set_bus_effect_enabled(new_yap_bus, yap_echo_id, false)
+		AudioServer.unlock()
 		
 func on_entry_begin(body):
 	if body.name == "player":
